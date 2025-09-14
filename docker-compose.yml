@@ -5,11 +5,10 @@ services:
     build: .
     ports:
       - "8000:8000"
+    env_file:
+      - .env
     environment:
       - DATABASE_URL=postgresql://notesuser:notespass@postgres:5432/notesdb
-      - FLASK_ENV=development
-      - FLASK_DEBUG=True
-      - GEMINI_API_KEY=AIzaSyBLVHQsKBRT_7AOe22NbVxF6gEyDVb0kf4
     depends_on:
       - postgres
     
