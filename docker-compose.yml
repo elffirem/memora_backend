@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  notes-api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://notesuser:notespass@postgres:5432/notesdb
+      - FLASK_ENV=development
+      - FLASK_DEBUG=True
+      - GEMINI_API_KEY=AIzaSyBLVHQsKBRT_7AOe22NbVxF6gEyDVb0kf4
+    depends_on:
+      - postgres
+    
+  postgres:
+    image: postgres:15
+    environment:
+      - POSTGRES_DB=notesdb
+      - POSTGRES_USER=notesuser
+      - POSTGRES_PASSWORD=notespass
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+volumes:
+  postgres_data:
+
+
+
